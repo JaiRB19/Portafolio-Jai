@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic</title>
+</head>
+
+<body>
+    <h1>Data Load Check</h1>
+    <div id="output">Initialize...</div>
+    <script src="js/projects.js"></script>
+    <script>
+        const output = document.getElementById('output');
+        try {
+            if (typeof projectsData !== 'undefined' && Array.isArray(projectsData)) {
+                output.innerHTML = `SUCCESS: projectsData loaded with ${projectsData.length} items.<br>`;
+                output.innerHTML += JSON.stringify(projectsData[0], null, 2);
+            } else {
+                output.innerHTML = 'ERROR: projectsData is undefined or not an array.';
+            }
+        } catch (e) {
+            output.innerHTML = `EXCEPTION: ${e.message}`;
+        }
+    </script>
+</body>
+
+</html>

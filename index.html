@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Desarrollo Web</title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://unpkg.com">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #00A8FF;
+            --secondary-color: #FF00A8;
+            --text-color: #FAFAFA;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background: #141E30;
+            /* fallback for old browsers */
+            background: -webkit-linear-gradient(to right, #243B55, #141E30);
+            /* Chrome 10-25, Safari 5.1-6 */
+            background: linear-gradient(to right, #243B55, #141E30);
+            /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+            overflow-x: hidden;
+        }
+
+        /* Custom Navbar - LIQUID GLASS */
+        .navbar-custom {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        .navbar-brand,
+        .brand-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-color) !important;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--text-color) !important;
+            position: relative;
+            margin: 0 1rem;
+            transition: var(--transition);
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Animated background shapes */
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0.2;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 15%;
+            animation-duration: 25s;
+        }
+
+        .shape2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 80%;
+            animation-duration: 18s;
+        }
+
+        .shape3 {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            left: 5%;
+            animation-duration: 22s;
+        }
+
+        .shape4 {
+            width: 250px;
+            height: 250px;
+            top: 70%;
+            left: 40%;
+            animation-duration: 30s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(20px) rotate(180deg);
+            }
+        }
+
+        .hero-content {
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title .accent {
+            background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(250, 250, 250, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        /* Button Style - LIQUID GLASS */
+        .btn-f1-primary,
+        .btn-f1-secondary {
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: none;
+            color: var(--text-color);
+        }
+
+        .btn-f1-primary {
+            background: linear-gradient(135deg, rgba(0, 168, 255, 0.2), rgba(255, 0, 168, 0.2));
+        }
+
+        .btn-f1-primary:hover {
+            box-shadow: 0 0 20px var(--primary-color);
+            transform: translateY(-3px);
+            color: var(--text-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-f1-secondary:hover {
+            box-shadow: 0 0 15px var(--secondary-color);
+            transform: translateY(-3px);
+            color: var(--text-color);
+            border-color: var(--secondary-color);
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        .hero-image {
+            border-radius: 16px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 500px;
+            /* Fixed height for consistent layout */
+            object-fit: cover;
+            /* Prevents distortion */
+            object-position: center;
+            /* Centers the subject */
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 0.5rem;
+        }
+
+        .image-accent {
+            display: none;
+        }
+
+        /* Removed for a cleaner glass look */
+
+        /* General Section Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-icon {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: rgba(250, 250, 250, 0.8);
+        }
+
+        .projects-section,
+        .about-section,
+        .experience-section,
+        .contact-section {
+            padding: 6rem 0;
+        }
+
+        /* Project Card - LIQUID GLASS */
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            color: var(--text-color);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px 0 rgba(0, 168, 255, 0.5);
+            border-color: var(--primary-color);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: rgba(250, 250, 250, 0.7);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .project-tags {
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            border: 1px solid transparent;
+        }
+
+        .project-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .profile-image {
+            border-radius: 16px;
+            position: relative;
+            z-index: 2;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 0.5rem;
+        }
+
+        .about-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-name {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: var(--glass-bg);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+
+        /* Experience Section - LIQUID GLASS */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .timeline-item-content:hover {
+            border-color: var(--primary-color);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            top: 0;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 4px solid #141E30;
+            z-index: 1;
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-color);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: rgba(250, 250, 250, 0.7);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-item p {
+            color: rgba(250, 250, 250, 0.8);
+        }
+
+        /* Contact Section - LIQUID GLASS */
+        .contact-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 3rem;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--primary-color);
+            margin-right: 1rem;
+            width: 20px;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            margin-right: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            transform: translateY(-2px) scale(1.1);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .form-control {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            border-radius: 8px;
+        }
+
+        .form-control::placeholder {
+            color: rgba(250, 250, 250, 0.5);
+        }
+
+        .form-control:focus {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--text-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(0, 168, 255, 0.25);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            padding: 3rem 0;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-shadow: 0 0 5px var(--primary-color);
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+        }
+
+        .copyright-text {
+            color: rgba(250, 250, 250, 0.7);
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .footer-link {
+            color: rgba(250, 250, 250, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Modal - LIQUID GLASS */
+        .modal-content {
+            background: rgba(20, 30, 48, 0.8);
+            /* Darker glass for better focus */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        #modalProjectFullDescription,
+        #modalProjectImpact {
+            color: rgba(250, 250, 250, 0.8);
+        }
+
+        #modalProjectTechs {
+            color: var(--primary-color);
+        }
+
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in-up.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-section {
+                height: auto;
+                padding: 6rem 0 4rem 0;
+            }
+
+            .hero-image {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item {
+                padding-left: 45px;
+            }
+
+            .timeline-marker {
+                left: 5px;
+            }
+
+            .hero-section {
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .fade-in-left,
+            .fade-in-right {
+                text-align: center;
+            }
+
+            .hero-content .btn {
+                display: block;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-briefcase-fill"></i> <span class="brand-text">Mi Portafolio</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proyectos">Proyectos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre-mi">Sobre Mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experiencia">Experiencia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="background-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+            <div class="shape shape4"></div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-6 hero-content text-center text-lg-start">
+                    <h1 class="hero-title fade-in-left">
+                        Portafolio<br>
+                        <span class="accent">de Proyectos</span>
+                    </h1>
+                    <p class="hero-subtitle fade-in-left">Desarrollo, innovación y velocidad</p>
+                    <div
+                        class="fade-in-left d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                        <a href="#proyectos" class="btn btn-f1-primary">
+                            Ver Proyectos
+                            <i class="bi bi-chevron-right ms-2"></i>
+                        </a>
+                        <a href="#contacto" class="btn btn-f1-secondary">
+                            Contacto
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 fade-in-right text-center mt-5 mt-lg-0">
+                    <div class="hero-image-container">
+                        <img src="img/ftp.jpeg" alt="Ilustración abstracta de desarrollo web y videojuegos"
+                            class="img-fluid hero-image" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="projects-section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <i class="bi bi-trophy section-icon"></i>
+                <h2 class="section-title">Proyectos Destacados</h2>
+                <p class="section-subtitle">Mi trabajo más reciente</p>
+            </div>
+
+            <div class="row g-4" id="featuredProjectsGrid">
+                <!-- Projects will be loaded here dynamically -->
+            </div>
+            <div class="d-flex justify-content-center mt-5">
+                <a href="Proyectos.html" class="btn btn-f1-primary">
+                    Ver Todos los Proyectos
+                    <i class="bi bi-chevron-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="projectModalLabel">Detalles del Proyecto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalProjectImage" src="" alt="Imagen del proyecto" class="img-fluid mb-3 rounded"
+                        loading="lazy">
+                    <h4 id="modalProjectTitle"></h4>
+                    <p id="modalProjectFullDescription"></p>
+                    <p><strong>Tecnologías:</strong> <span id="modalProjectTechs"></span></p>
+                    <p><strong>Impacto/Resultados:</strong> <span id="modalProjectImpact"></span></p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a id="modalProjectDemoLink" href="https://lifesync.com.mx/" target="_blank"
+                            class="btn btn-f1-primary btn-sm" style="display: none;">
+                            Ver Demo <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                        <a id="modalProjectRepoLink" href="https://github.com/JaiRB19/finperfront" target="_blank"
+                            class="btn btn-f1-secondary btn-sm" style="display: none;">
+                            Ver Código <i class="bi bi-github ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="sobre-mi" class="about-section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <i class="bi bi-person section-icon"></i>
+                <h2 class="section-title">Sobre Mí</h2>
+                <p class="section-subtitle">Conoce más sobre mi experiencia</p>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-4 fade-in-left text-center">
+                    <img src="img/ftp.jpeg" alt="Fotografía de Jaiel Ortiz, desarrollador web y de videojuegos"
+                        class="img-fluid profile-image" loading="lazy">
+                </div>
+                <div class="col-lg-8 fade-in-right mt-4 mt-lg-0">
+                    <h3 class="about-name">Jaiel Ortiz</h3>
+                    <p class="about-role">Desarrollador Web</p>
+                    <p class="mb-4">
+                        Apasionado por la creación digital, combino el desarrollo web, la programación de videojuegos y
+                        la realidad aumentada para crear experiencias inmersivas, funcionales y visualmente atractivas.
+                        Con experiencia en motores como Unity y Unreal Engine, y tecnologías web modernas como React,
+                        Node.js y
+                        Laravel, doy vida a ideas innovadoras a través del diseño, el modelado 3D y la lógica técnica.
+                        Siempre
+                        busco aprender, experimentar y construir proyectos que conecten la creatividad con la
+                        tecnología.
+                    </p>
+
+                    <h4 class="skills-title">Habilidades</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="skill-item">
+                                <span class="skill-name">HTML/CSS</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">UNITY</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">JavaScript</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="80"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="skill-item">
+                                <span class="skill-name">React</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="75"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Node.js</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="70"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">UI/UX</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="experience-section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <i class="bi bi-briefcase section-icon"></i>
+                <h2 class="section-title">Experiencia</h2>
+                <p class="section-subtitle">Mi trayectoria profesional</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="timeline">
+                        <div class="timeline-item fade-in-up" data-delay="100">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-item-content">
+                                <span class="timeline-year">2023 - Presente</span>
+                                <h3 class="timeline-title">Desarrollador Web y de Videojuegos</h3>
+                                <p class="timeline-company">Proyectos Personales y Aplicaciones Integrales</p>
+                                <p>
+                                    Actualmente desarrollo proyectos completos tanto en el ámbito web como en el
+                                    desarrollo de
+                                    videojuegos. Poseo experiencia trabajando con motores como Unity, Godot y Unreal
+                                    Engine 5,
+                                    creando experiencias en entornos 2D, 3D* y de realidad aumentada (AR).
+                                </p>
+                                <p>
+                                    En el desarrollo web, tengo experiencia creando aplicaciones modernas utilizando
+                                    React + Vite,
+                                    Node.js y Laravel, integrando bases de datos mediante Laragon, MySQL Workbench y
+                                    conocimientos sólidos en análisis de datos. También trabajo con lenguajes como C#,
+                                    Python, JavaScript,
+                                    PHP y se usar herramientas como Jupyter Notebook para tareas más técnicas.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-item fade-in-up" data-delay="200">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-item-content">
+                                <span class="timeline-year">2020 - 2023</span>
+                                <h3 class="timeline-title">Desarrollador de Videojuegos y Sitios Web</h3>
+                                <p class="timeline-company">Proyectos escolares</p>
+                                <p>Durante mi formación académica, desarrollé videojuegos en 2D y sitios web estáticos
+                                    como parte de
+                                    diversos proyectos escolares. Esta etapa fue fundamental para fortalecer mis
+                                    conocimientos en
+                                    programación, bases de datos y diseño. Trabajé con lenguajes como C# y Python,
+                                    además adquirí
+                                    experiencia en el uso de frameworks y herramientas como SQL, Laravel, Node.js, PHP,
+                                    etc.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-item fade-in-up" data-delay="300">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-item-content">
+                                <span class="timeline-year">2018 - 2020</span>
+                                <h3 class="timeline-title">Diseñador Independiente</h3>
+                                <p class="timeline-company">Proyectos por comisión</p>
+                                <p>Durante este periodo trabajé de forma independiente creando Texture Packs
+                                    personalizados
+                                    para el videojuego Geometry Dash. Esta experiencia marcó mi primer contacto con el
+                                    mundo del
+                                    diseño digital, donde desarrollé habilidades clave en creatividad visual, atención
+                                    al detalle y
+                                    adaptación a requerimientos específicos de cada cliente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <i class="bi bi-envelope section-icon"></i>
+                <h2 class="section-title">Contacto</h2>
+                <p class="section-subtitle">¿Interesado en trabajar juntos?</p>
+            </div>
+
+            <div class="contact-container fade-in-up">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h3 class="contact-title">Información de Contacto</h3>
+                        <p class="mb-4">
+                            Estoy disponible para proyectos freelance, oportunidades de trabajo a tiempo completo o
+                            simplemente
+                            para charlar sobre tecnología.
+                        </p>
+
+                        <div class="contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <span>jaielivan.oc04@gmail.com</span>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-phone-fill"></i>
+                            <span>+52 (999) 527-4024</span>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>Mérida, YUC</span>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://github.com/JaiRB19" class="social-link" aria-label="Perfil de GitHub">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="https://wa.me/529995274024?text=Hola,%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n"
+                                target="_blank" class="social-link" aria-label="Contacto por WhatsApp">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                            <a href="https://www.instagram.com/jaielortiz/" class="social-link"
+                                aria-label="Perfil de Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@misjaioveou2030" target="_blank" class="social-link"
+                                aria-label="Canal de YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mt-4 mt-lg-0">
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="name" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Tu email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Asunto</label>
+                                <input type="text" class="form-control" id="subject" placeholder="Asunto del mensaje"
+                                    required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Tu mensaje"
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-f1-primary w-100">
+                                Enviar Mensaje
+                                <i class="bi bi-chevron-right ms-2"></i>
+                            </button>
+                            <div id="formFeedback" class="form-message mt-3" role="alert"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <div class="footer-logo">
+                        <i class="bi bi-briefcase-fill"></i>
+                        Mi Portafolio
+                    </div>
+                    <p class="copyright-text">© 2024 Jaiel Ortiz. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-lg-6 text-center text-lg-end mt-3 mt-lg-0">
+                    <a href="#proyectos" class="footer-link me-3">Proyectos</a>
+                    <a href="#sobre-mi" class="footer-link me-3">Sobre Mí</a>
+                    <a href="#experiencia" class="footer-link me-3">Experiencia</a>
+                    <a href="#contacto" class="footer-link">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/projects.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>
