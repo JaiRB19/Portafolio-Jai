@@ -690,17 +690,24 @@
         @media (max-width: 992px) {
             .hero-section {
                 height: auto;
-                padding: 6rem 0 4rem 0;
+                padding: 6rem 0 4rem 0 !important;
+                text-align: center;
             }
 
             .hero-image {
-                height: 350px;
+                height: 320px !important;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
             }
         }
 
         @media (max-width: 768px) {
             .hero-title {
-                font-size: 2.8rem;
+                font-size: 2.5rem;
             }
 
             .section-title {
@@ -708,15 +715,15 @@
             }
 
             .timeline::before {
-                left: 15px;
+                left: 10px;
             }
 
             .timeline-item {
-                padding-left: 45px;
+                padding-left: 30px;
             }
 
             .timeline-marker {
-                left: 5px;
+                left: 0;
             }
 
             .hero-section {
@@ -735,6 +742,12 @@
             .hero-content .btn {
                 display: block;
                 margin-bottom: 1rem;
+            }
+
+            .modal-dialog {
+                margin: 10px auto;
+                width: 95%;
+                max-width: none;
             }
         }
     </style>
@@ -853,6 +866,37 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fake Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-danger">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="errorModalLabel">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Error del Servidor
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="bi bi-exclamation-circle text-danger" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="text-danger fw-bold mb-3">⚠️ Error 429: Rate Limit Exceeded</h4>
+                    <p class="lead mb-4">El servicio de mensajería ha alcanzado su cuota mensual gratuita.</p>
+                    <div class="alert alert-light border shadow-sm">
+                        <p class="mb-2 small text-muted">Por favor, contacta directamente:</p>
+                        <a href="mailto:jaielivan.oc04@gmail.com" class="btn btn-danger fw-bold w-100">
+                            <i class="bi bi-envelope-fill me-2"></i>jaielivan.oc04@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center bg-light">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Entendido</button>
                 </div>
             </div>
         </div>

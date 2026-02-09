@@ -113,7 +113,7 @@ const projectsData = [
         features: ["Interfaz nativa fluida", "Sincronización en la nube", "Modo offline parcial", "Notificaciones push de vencimientos"],
         client: "Residencia Profesional",
         date: "2026-01-10",
-        status: "Finalizado",
+        status: "En Desarrollo",
         rating: 5, // SE MANTIENE: Integración nativa + API + Lógica de negocio real = 5.
         githubUrl: "https://github.com/JaiRB19/LifeSyncAppMobile",
         liveUrl: ""

@@ -87,23 +87,32 @@ function handleNavbarScroll() {
 }
 
 // Contact form handling (mailto fallback)
+// Contact form handling (Fake API Quota)
 document.getElementById('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const subject = document.getElementById('subject').value;
-    const message = document.getElementById('message').value;
 
-    const mailtoLink = `mailto:jaielivan.oc04@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`)}`;
-
-    window.location.href = mailtoLink;
+    // 1. Loading State
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Enviando...';
 
     const formFeedback = document.getElementById('formFeedback');
-    formFeedback.textContent = `¡Gracias! Se ha abierto tu cliente de correo para enviar el mensaje.`;
-    formFeedback.style.display = 'block';
-    formFeedback.style.color = '#0f5132';
-    formFeedback.style.backgroundColor = '#d1e7dd';
-    this.reset();
+    formFeedback.style.display = 'none';
+
+    // 2. Simulate API Call (2 seconds)
+    setTimeout(() => {
+        // 3. Show Error Modal
+        const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+        errorModal.show();
+
+        // 4. Reset Button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+
+        // Optional: Reset form
+        // this.reset(); 
+    }, 2000);
 });
 
 // Modal population
